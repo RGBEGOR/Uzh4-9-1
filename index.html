@@ -1,0 +1,1079 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Социально-экономическая жизнь в эпоху Шейбанидов</title>
+  <link rel="shortcut icon" href="img/ico.png" type="images/png">
+
+  <style>
+    :root{
+      --bg:#0f1b2b;
+      --card:#13243a;
+      --text:#eaf0f8;
+      --muted:#b7c3d6;
+      --gold:#d4af37;
+      --shadow:0 8px 22px rgba(0,0,0,.35);
+      --line: rgba(212,175,55,.35);
+    }
+    *{box-sizing:border-box}
+    body{
+      font-family:"Segoe UI", Tahoma, Geneva, Verdana, sans-serif;
+      margin:0; padding:0;
+      background:url('./img/BG.png') no-repeat center/cover fixed;
+      background-color:var(--bg);
+      color:var(--text);
+    }
+    header{
+      background-color:var(--bg);
+      color:#fff;
+      padding:20px; text-align:center; margin-bottom:20px;
+      border-bottom:1px solid var(--line);
+    }
+    header img{ width:65px; margin-right:10px; vertical-align:middle; }
+    header h1{ display:inline-block; font-size:24px; margin:0; }
+
+    .container{
+      padding:20px; max-width:900px; margin:0 auto;
+      background:var(--card); border-radius:10px; box-shadow:var(--shadow);
+      animation:slideIn 1s ease-in-out;
+      border:1px solid rgba(255,255,255,.06);
+      backdrop-filter: blur(6px);
+    }
+    p{ font-size:18px; color:var(--text); line-height:1.55; }
+    h2{ color:#fff; margin-top:20px; font-size:25px; position:relative; }
+    h2::after{
+      content:""; display:block; height:3px; width:84px; margin-top:8px;
+      background:linear-gradient(90deg, transparent, var(--gold), transparent);
+      border-radius:999px;
+    }
+    .image-container{ text-align:center; margin:20px 0; }
+    .image-container img{
+      max-width:100%; height:auto; border-radius:10px;
+      transition:transform .3s ease, box-shadow .3s ease;
+      box-shadow:0 6px 16px rgba(0,0,0,.35);
+      border:1px solid rgba(255,255,255,.08);
+    }
+    .image-container img:hover{ transform:scale(1.04); box-shadow:0 14px 28px rgba(0,0,0,.45); }
+    .caption{ margin-top:10px; font-size:14px; color:var(--muted); }
+    .fade-in{ animation:fadeIn 2s ease-in-out; }
+    @keyframes fadeIn{ from{opacity:0} to{opacity:1} }
+    @keyframes slideIn{ from{ transform:translateY(50px); opacity:0 } to{ transform:translateY(0); opacity:1 } }
+
+    .mark{
+      position:relative;
+      display:inline;
+      padding:0 .2em;
+      border-radius:8px;
+      cursor:help;
+      background:rgba(212,175,55,.08);
+      box-shadow: inset 0 0 0 1px rgba(212,175,55,.22);
+      transition:filter .15s ease, background .15s ease, box-shadow .15s ease;
+    }
+    .mark:hover{
+      filter:brightness(1.08);
+      background:rgba(212,175,55,.12);
+      box-shadow: inset 0 0 0 1px rgba(212,175,55,.35);
+    }
+    .term-popover{
+      position:fixed;
+      z-index:9999;
+      width:min(420px, calc(100vw - 28px));
+      background:rgba(10,18,30,.92);
+      border:1px solid rgba(212,175,55,.45);
+      box-shadow:0 18px 50px rgba(0,0,0,.55);
+      border-radius:12px;
+      padding:12px 12px 10px;
+      backdrop-filter: blur(10px);
+      display:none;
+      transform: translateY(6px);
+      opacity:0;
+      transition:opacity .14s ease, transform .14s ease;
+    }
+    .term-popover.show{ display:block; opacity:1; transform: translateY(0); }
+    .term-popover .t-title{
+      font-weight:800;
+      color:#fff;
+      font-size:15px;
+      margin:0 0 6px 0;
+      letter-spacing:.2px;
+      display:flex;
+      align-items:center;
+      gap:8px;
+      flex-wrap:wrap;
+    }
+    .term-popover .t-badge{
+      font-size:12px;
+      color:var(--gold);
+      border:1px solid rgba(212,175,55,.35);
+      padding:2px 8px;
+      border-radius:999px;
+      background:rgba(212,175,55,.08);
+      white-space:nowrap;
+    }
+    .term-popover .t-desc{ margin:0; font-size:14px; line-height:1.35; color:rgba(234,240,248,.92); }
+    .term-popover .t-hint{
+      margin-top:8px;
+      font-size:12px;
+      color:rgba(183,195,214,.9);
+      border-top:1px solid rgba(255,255,255,.08);
+      padding-top:8px;
+    }
+
+    .key-points{
+      display:grid;
+      grid-template-columns:repeat(2, minmax(0,1fr));
+      gap:10px;
+      margin:14px 0 4px;
+    }
+    .key-point{
+      padding:11px 12px;
+      border-radius:11px;
+      border:1px solid rgba(255,255,255,.08);
+      background:rgba(15,27,43,.25);
+      color:rgba(234,240,248,.94);
+      font-size:14px;
+      line-height:1.35;
+    }
+    .key-point b{ color:var(--gold); }
+    .role-grid{
+      display:grid;
+      grid-template-columns:repeat(3, minmax(0, 1fr));
+      gap:10px;
+      margin-top:12px;
+    }
+    .role-card{
+      padding:12px;
+      border-radius:12px;
+      border:1px solid rgba(212,175,55,.18);
+      background:rgba(15,27,43,.25);
+      min-height:96px;
+    }
+    .role-card b{ color:#fff; display:block; margin-bottom:6px; }
+    .role-card span{ color:rgba(234,240,248,.88); font-size:14px; line-height:1.35; }
+
+    .mini-timeline{
+      margin-top:16px;
+      border:1px solid rgba(255,255,255,.08);
+      border-radius:12px;
+      padding:14px;
+      background:rgba(15,27,43,.35);
+      box-shadow:0 10px 26px rgba(0,0,0,.25);
+    }
+    .mini-timeline .tl-row{
+      display:grid;
+      grid-template-columns: 120px 14px 1fr;
+      gap:12px;
+      align-items:start;
+      padding:8px 0;
+    }
+    .mini-timeline .tl-row + .tl-row{ border-top:1px solid rgba(255,255,255,.06); }
+    .mini-timeline .tl-year{ font-weight:800; color:#fff; font-size:14px; letter-spacing:.3px; opacity:.95; }
+    .mini-timeline .tl-dot{
+      width:10px; height:10px;
+      border-radius:999px;
+      margin-top:3px;
+      background:var(--gold);
+      box-shadow:0 0 0 4px rgba(212,175,55,.14);
+      position:relative;
+    }
+    .mini-timeline .tl-dot::after{
+      content:"";
+      position:absolute;
+      left:50%; top:12px;
+      transform:translateX(-50%);
+      width:2px; height:calc(100% + 12px);
+      background:linear-gradient(to bottom, rgba(212,175,55,.55), rgba(212,175,55,0));
+      opacity:.7;
+    }
+    .mini-timeline .tl-row:last-child .tl-dot::after{ display:none; }
+    .mini-timeline .tl-text{ color:rgba(234,240,248,.92); font-size:14px; line-height:1.35; }
+    .mini-timeline .tl-text strong{ color:#fff; }
+    .mini-timeline .tl-note{
+      margin-top:10px;
+      font-size:12px;
+      color:rgba(183,195,214,.9);
+      border-top:1px solid rgba(255,255,255,.08);
+      padding-top:10px;
+    }
+
+    .cause-chain{
+      display:flex;
+      align-items:stretch;
+      gap:8px;
+      flex-wrap:wrap;
+      margin-top:14px;
+    }
+    .cause-step{
+      flex:1 1 140px;
+      padding:11px;
+      text-align:center;
+      border-radius:11px;
+      border:1px solid rgba(255,255,255,.09);
+      background:rgba(15,27,43,.30);
+      color:rgba(234,240,248,.94);
+      font-size:14px;
+      line-height:1.35;
+    }
+    .cause-arrow{ align-self:center; color:var(--gold); font-size:22px; font-weight:800; }
+
+    .glossary-grid{
+      display:grid;
+      grid-template-columns:repeat(2, minmax(0,1fr));
+      gap:12px;
+      margin-top:14px;
+    }
+    .glossary-card{
+      position:relative;
+      overflow:hidden;
+      padding:14px;
+      border-radius:12px;
+      border:1px solid rgba(212,175,55,.22);
+      background:rgba(15,27,43,.28);
+      box-shadow:0 8px 20px rgba(0,0,0,.18);
+      transition:transform .18s ease, border-color .18s ease, background .18s ease;
+    }
+    .glossary-card:hover{ transform:translateY(-2px); border-color:rgba(212,175,55,.42); background:rgba(15,27,43,.42); }
+    .glossary-card::before{
+      content:"";
+      position:absolute;
+      left:0; top:0; bottom:0;
+      width:3px;
+      background:linear-gradient(to bottom, var(--gold), rgba(212,175,55,.12));
+    }
+    .glossary-term{ margin:0 0 6px; color:#fff; font-size:16px; font-weight:800; letter-spacing:.15px; }
+    .glossary-def{ margin:0; color:rgba(234,240,248,.90); font-size:14px; line-height:1.42; }
+
+    .check{
+      margin-top:14px;
+      border:1px solid rgba(255,255,255,.08);
+      border-radius:12px;
+      padding:14px;
+      background:rgba(15,27,43,.28);
+    }
+    .prac-item{
+      border:1px solid rgba(255,255,255,.08);
+      border-radius:12px;
+      padding:12px;
+      background:rgba(15,27,43,.22);
+    }
+    .prac-q{ color:#fff; margin-bottom:10px; }
+    .prac-row{ display:flex; gap:10px; align-items:center; flex-wrap:wrap; }
+    .prac-select{
+      flex:1;
+      min-width:240px;
+      padding:10px 12px;
+      border-radius:10px;
+      border:1px solid rgba(255,255,255,.12);
+      background:rgba(10,18,30,.55);
+      color:var(--text);
+      outline:none;
+    }
+    .prac-select:focus{ border-color: rgba(212,175,55,.45); box-shadow:0 0 0 4px rgba(212,175,55,.12); }
+    .prac-badge{
+      min-width:52px;
+      text-align:center;
+      font-size:12px;
+      font-weight:800;
+      padding:6px 10px;
+      border-radius:999px;
+      border:1px solid rgba(255,255,255,.12);
+      background:rgba(255,255,255,.06);
+      color:rgba(234,240,248,.92);
+      user-select:none;
+      white-space:nowrap;
+    }
+    .prac-hint{ margin-top:8px; font-size:12px; color:rgba(183,195,214,.9); }
+    .prac-ok .prac-badge{ border-color: rgba(46, 213, 115, .45); background: rgba(46, 213, 115, .12); }
+    .prac-bad .prac-badge{ border-color: rgba(255, 71, 87, .45); background: rgba(255, 71, 87, .12); }
+    .prac-actions{ margin-top:12px; display:flex; gap:10px; flex-wrap:wrap; align-items:center; }
+    .prac-btn{
+      border:1px solid rgba(212,175,55,.35);
+      background:rgba(212,175,55,.10);
+      color:#fff;
+      padding:10px 12px;
+      border-radius:10px;
+      cursor:pointer;
+      font-weight:700;
+      transition:transform .12s ease, filter .12s ease, background .12s ease;
+    }
+    .prac-btn:hover{ filter:brightness(1.06); transform:translateY(-1px); }
+    .prac-btn.ghost{ background:rgba(255,255,255,.06); border-color:rgba(255,255,255,.12); color:rgba(234,240,248,.92); }
+    .defs{
+      margin-top:12px;
+      padding-top:12px;
+      border-top:1px solid rgba(255,255,255,.08);
+      color:rgba(234,240,248,.92);
+      font-size:14px;
+      line-height:1.45;
+    }
+    .defs b{ color:#fff; }
+
+    footer{
+      position:relative;
+      padding:14px 14px;
+      background-color:var(--bg);
+      color:#fff;
+      margin-top:20px;
+      border-top:1px solid var(--line);
+    }
+    .footer-inner{
+      max-width:900px;
+      margin:0 auto;
+      display:flex;
+      align-items:center;
+      justify-content:center;
+      gap:12px;
+    }
+    .footer-text{ text-align:center; font-size:14px; color:rgba(234,240,248,.92); }
+
+    @media (max-width: 740px){
+      header h1{ display:block; font-size:21px; margin-top:8px; }
+      p{ font-size:17px; }
+      .mini-timeline .tl-row{ grid-template-columns: 96px 14px 1fr; }
+      .prac-select{ width:100%; min-width:unset; }
+      .prac-badge{ width:100%; }
+      .key-points, .glossary-grid, .role-grid{ grid-template-columns:1fr; }
+      .cause-arrow{ width:100%; text-align:center; transform:rotate(90deg); }
+    }
+  </style>
+</head>
+
+<body>
+  <header>
+    <img src="./img/LOGO.png" alt="Логотип" title="Логотип">
+    <h1>Социально-экономическая жизнь в эпоху Шейбанидов</h1>
+  </header>
+
+  <div class="container">
+
+    <section>
+      <h2>Введение в тему</h2>
+      <p>
+        Сегодня мы изучаем, как жили люди в эпоху <span class="mark" data-title="Шейбаниды" data-desc="Династия, правившая в Мавераннахре в XVI веке и создавшая Бухарское ханство.">Шейбанидов</span>. Мы увидим, какие <span class="mark" data-title="Социальные группы" data-desc="Слои общества, различавшиеся положением, обязанностями, богатством и ролью в государстве.">социальные группы</span> существовали, чем занимались земледельцы, ремесленники и торговцы, а также почему вода, каналы и мосты были настоящим двигателем экономики.
+      </p>
+      <p>
+        Главная мысль темы простая: экономика держалась не только на власти хана, но и на труде людей, воде, дорогах и производстве.
+      </p>
+      <div class="key-points"><div class="key-point"><b>Земля:</b> основа хозяйства и жизни большинства населения</div><div class="key-point"><b>Вода:</b> главное условие урожая в оазисах</div><div class="key-point"><b>Ремесло:</b> источник тканей, бумаги, керамики и оружия</div><div class="key-point"><b>Торговля:</b> связь городов, селений и внешних рынков</div></div>
+    </section>
+
+    <section>
+      <h2>Социальные группы</h2>
+      <p>
+        Общество эпохи Шейбанидов состояло из разных слоёв. На вершине находились <span class="mark" data-title="Хан" data-desc="Верховный правитель государства, находившийся на вершине социальной и политической системы.">хан</span>, наследники, <span class="mark" data-title="Эмиры" data-desc="Представители знати и военной верхушки, занимавшие важное место в управлении и войске.">эмиры</span>, чиновники и военные.
+      </p>
+      <p>
+        Важную роль играли <span class="mark" data-title="Духовенство" data-desc="Религиозная группа общества, включавшая улемов и других авторитетов исламской традиции.">духовенство</span>, <span class="mark" data-title="Мударрисы" data-desc="Преподаватели медресе, занимавшиеся обучением и передачей религиозных и научных знаний.">мударрисы</span>, землевладельцы, <span class="mark" data-title="Земледельцы" data-desc="Основная часть трудового населения, обрабатывавшая землю и обеспечивавшая хозяйство продуктами.">земледельцы</span>, <span class="mark" data-title="Ремесленники" data-desc="Мастера, производившие ткани, керамику, оружие, украшения, бумагу и предметы быта.">ремесленники</span>, <span class="mark" data-title="Торговцы" data-desc="Люди, занимавшиеся обменом и продажей товаров внутри страны и за её пределами.">торговцы</span>, а также сельская и городская <span class="mark" data-title="Беднота" data-desc="Малоимущие слои городского и сельского населения.">беднота</span>.
+      </p>
+      <div class="role-grid">
+        <div class="role-card"><b>Верхушка</b><span>Хан, наследники, эмиры, чиновники и военные.</span></div>
+        <div class="role-card"><b>Авторитеты</b><span>Духовенство, улемы и мударрисы.</span></div>
+        <div class="role-card"><b>Трудовое население</b><span>Земледельцы, ремесленники, торговцы и беднота.</span></div>
+      </div>
+      <div class="image-container fade-in">
+        <img src="./img/K1.png" alt="Социальные группы эпохи Шейбанидов" title="Социальные группы эпохи Шейбанидов">
+        <div class="caption">Общество Шейбанидов: знать, духовенство, земледельцы, ремесленники и торговцы</div>
+      </div>
+    </section>
+
+    <section>
+      <h2>Оазисы и образ жизни населения</h2>
+      <p>
+        Основная часть населения жила в <span class="mark" data-title="Оазис" data-desc="Земледельческий район в засушливой местности, где жизнь возможна благодаря воде и орошению.">оазисах</span>, где было удобно заниматься <span class="mark" data-title="Орошаемое земледелие" data-desc="Выращивание сельскохозяйственных культур с использованием искусственного подвода воды к полям.">орошаемым земледелием</span>. В городах и селениях развивалась хозяйственная жизнь.
+      </p>
+      <p>
+        Некоторые племена, например <span class="mark" data-title="Абдалы, карлуки, канглы, барласы, джалаиры" data-desc="Племена, часть которых сохраняла полукочевой образ жизни в эпоху Шейбанидов.">абдалы, карлуки, канглы, барласы и джалаиры</span>, сохраняли <span class="mark" data-title="Полукочевой образ жизни" data-desc="Образ жизни, соединявший элементы кочевого скотоводства и оседлого земледелия.">полукочевой образ жизни</span>. Поэтому рядом существовали земледелие, скотоводство, городское ремесло и торговля.
+      </p>
+      <div class="key-points"><div class="key-point"><b>Оазисы:</b> центры земледелия и поселений</div><div class="key-point"><b>Города:</b> места ремесла и торговли</div><div class="key-point"><b>Селения:</b> основа сельского хозяйства</div><div class="key-point"><b>Племена:</b> часть населения сохраняла полукочевые традиции</div></div>
+    </section>
+
+    <section>
+      <h2>Земледелие — основа экономики</h2>
+      <p>
+        <span class="mark" data-title="Земледельцы" data-desc="Основная часть трудового населения, обрабатывавшая землю и обеспечивавшая хозяйство продуктами.">Земледелие</span> было основой экономики. После войн хозяйство часто разрушалось, поэтому шейбанидские правители стремились восстановить земли и вернуть земледельцев.
+      </p>
+      <p>
+        Шейбани-хан предоставлял <span class="mark" data-title="Налоговые льготы" data-desc="Временное уменьшение или отмена налогов, чтобы восстановить хозяйство и вернуть людей к обработке земли.">налоговые льготы</span>, чтобы люди возвращались к обработке земли. Это было выгодно и населению, и государству: поля снова давали урожай, а казна — поступления.
+      </p>
+      <div class="cause-chain" aria-label="Восстановление земледелия">
+        <div class="cause-step">Войны разрушали хозяйства</div><div class="cause-arrow">→</div>
+        <div class="cause-step">Правители давали льготы</div><div class="cause-arrow">→</div>
+        <div class="cause-step">Земледельцы возвращались</div><div class="cause-arrow">→</div>
+        <div class="cause-step">Поля снова давали урожай</div><div class="cause-arrow">→</div>
+        <div class="cause-step">Казна получала доход</div>
+      </div>
+    </section>
+
+    <section>
+      <h2>Ирригация: вода как двигатель экономики</h2>
+      <p>
+        Ключевую роль в земледелии играла <span class="mark" data-title="Ирригация" data-desc="Система искусственного орошения: каналы, плотины, водораспределители и другие водные сооружения.">ирригация</span>. Население использовало воды <span class="mark" data-title="Зарафшан" data-desc="Одна из важнейших рек региона, воды которой использовались для земледелия и орошения.">Зарафшана</span>, Чирчика, Сырдарьи, Амударьи, Вахша и Мургаба.
+      </p>
+      <p>
+        Без воды поле — просто красивая надежда на урожай. Поэтому каналы, плотины и водные сооружения были не украшением, а настоящей экономической инфраструктурой.
+      </p>
+      <div class="image-container fade-in">
+        <img src="./img/K2.png" alt="Ирригация и каналы в эпоху Шейбанидов" title="Ирригация и каналы в эпоху Шейбанидов">
+        <div class="caption">Ирригация: каналы и вода как основа урожая</div>
+      </div>
+    </section>
+
+    <section>
+      <h2>Водные сооружения</h2>
+      <p>
+        Мухаммад Шейбани-хан построил <span class="mark" data-title="Водораспределитель" data-desc="Сооружение, позволяющее направлять и распределять воду между каналами и полями.">водораспределитель</span> в месте разделения Зарафшана на <span class="mark" data-title="Акдарья и Карадарья" data-desc="Рукава Зарафшана, в месте разделения которых был построен водораспределитель при Шейбани-хане.">Акдарью и Карадарью</span>.
+      </p>
+      <p>
+        При Абдулла-хане II строились <span class="mark" data-title="Плотина" data-desc="Водное сооружение, задерживающее или регулирующее поток воды для нужд хозяйства.">плотины</span>, мосты, каналы и водохранилища. Среди них упоминаются плотина Абдулла-хана в Акчабе, <span class="mark" data-title="Канал Туятартар" data-desc="Ирригационное сооружение эпохи Шейбанидов, связанное с развитием земледелия.">канал Туятартар</span> и <span class="mark" data-title="Водохранилище Хауз-хан" data-desc="Водное сооружение, созданное для накопления и использования воды в хозяйстве.">водохранилище Хауз-хан</span>.
+      </p>
+      <div class="key-points"><div class="key-point"><b>Водораспределитель:</b> направлял воду к нужным участкам</div><div class="key-point"><b>Плотины:</b> регулировали поток воды</div><div class="key-point"><b>Каналы:</b> доставляли воду к полям</div><div class="key-point"><b>Водохранилища:</b> помогали накапливать воду</div></div>
+    </section>
+
+    <section>
+      <h2>Строительство и вакф</h2>
+      <p>
+        Строительство дорог, мостов, <span class="mark" data-title="Рабат" data-desc="Постройка на дорогах и торговых путях, служившая местом отдыха и защиты путников и караванов.">рабатов</span>, мечетей и <span class="mark" data-title="Сардоба" data-desc="Крытое водохранилище, необходимое для хранения воды в засушливых районах и на дорогах.">сардоб</span> имело большое значение для хозяйства и торговли.
+      </p>
+      <p>
+        Источник <span class="mark" data-title="«Абдулла-наме»" data-desc="Историческое произведение, сообщающее о строительстве зданий, мостов и водных сооружений при Абдулла-хане II.">«Абдулла-наме»</span> сообщает, что при Абдулла-хане II многие здания, мосты и водные сооружения строились активно, а часть земель превращалась в <span class="mark" data-title="Вакф" data-desc="Имущество или земля, переданные на религиозные и общественные нужды.">вакф</span>.
+      </p>
+      <div class="role-grid">
+        <div class="role-card"><b>Рабаты</b><span>Помогали движению путников и караванов.</span></div>
+        <div class="role-card"><b>Сардобы</b><span>Хранили воду там, где она была жизненно важна.</span></div>
+        <div class="role-card"><b>Вакф</b><span>Поддерживал религиозные и общественные учреждения.</span></div>
+      </div>
+    </section>
+
+    <section>
+      <h2>Ремесленное дело</h2>
+      <p>
+        В эпоху Шейбанидов широко развивалось <span class="mark" data-title="Ремесленное дело" data-desc="Производство изделий ручным трудом: тканей, керамики, металла, кожи, дерева, оружия и украшений.">ремесленное дело</span>. В судебных документах Самарканда упоминается более шестидесяти видов ремёсел.
+      </p>
+      <p>
+        Особенно развитым было <span class="mark" data-title="Ткачество" data-desc="Важная отрасль ремесла, связанная с изготовлением хлопчатобумажных, шёлковых и дорогих тканей.">ткачество</span>: производились хлопчатобумажные, шёлковые, полушёлковые и дорогие ткани — <span class="mark" data-title="Атлас, бархат, тафта, зарбаф" data-desc="Ценные виды тканей, производившиеся и ценившиеся в ремесленном производстве.">атлас, бархат, тафта, зарбаф</span>.
+      </p>
+      <div class="image-container fade-in">
+        <img src="./img/K3.png" alt="Ремесленники и ткачество" title="Ремесленники и ткачество">
+        <div class="caption">Ткачество и ремёсла — важная часть городской экономики</div>
+      </div>
+    </section>
+
+    <section>
+      <h2>Города и ремёсла</h2>
+      <p>
+        Самарканд славился бархатом и <span class="mark" data-title="Самаркандская бумага" data-desc="Известный ремесленный товар Самарканда, высоко ценившийся в регионе и за его пределами.">бумагой</span>. Бабур писал, что самаркандский малиновый бархат вывозили во многие страны.
+      </p>
+      <p>
+        Развивались также <span class="mark" data-title="Гончарное дело" data-desc="Ремесло, связанное с изготовлением керамической посуды и других изделий из глины.">гончарное дело</span>, обработка дерева и кожи, <span class="mark" data-title="Металлообработка" data-desc="Ремесло, связанное с изготовлением оружия, доспехов, украшений и предметов быта из металла.">металлообработка</span>, изготовление оружия, доспехов, украшений и предметов быта.
+      </p>
+      <div class="image-container fade-in">
+        <img src="./img/K4.png" alt="Самаркандские ремёсла и торговля" title="Самаркандские ремёсла и торговля">
+        <div class="caption">Самарканд: бархат, бумага, керамика, металл и торговые связи</div>
+      </div>
+    </section>
+
+    <section>
+      <h2>Итоги</h2>
+      <p>
+        Подводя итоги нашей темы, важно запомнить: социально-экономическая жизнь эпохи Шейбанидов держалась на трёх главных основах — <span class="mark" data-title="Земледельцы" data-desc="Основная часть трудового населения, обрабатывавшая землю и обеспечивавшая хозяйство продуктами.">земледелии</span>, <span class="mark" data-title="Ирригация" data-desc="Система искусственного орошения: каналы, плотины, водораспределители и другие водные сооружения.">ирригации</span> и <span class="mark" data-title="Ремесленное дело" data-desc="Производство изделий ручным трудом: тканей, керамики, металла, кожи, дерева, оружия и украшений.">ремесле</span>.
+      </p>
+      <p>
+        Большая часть населения занималась сельским хозяйством, а развитие каналов, мостов и водных сооружений помогало восстанавливать экономику после войн. Ремесленники создавали ткани, бумагу, керамику, оружие и украшения, которые ценились не только внутри страны, но и за её пределами.
+      </p>
+      <div class="cause-chain" aria-label="Основа экономики">
+        <div class="cause-step">Земледельцы обрабатывали землю</div><div class="cause-arrow">→</div>
+        <div class="cause-step">Ирригация давала воду</div><div class="cause-arrow">→</div>
+        <div class="cause-step">Ремесленники создавали товары</div><div class="cause-arrow">→</div>
+        <div class="cause-step">Торговцы связывали рынки</div><div class="cause-arrow">→</div>
+        <div class="cause-step">Экономика оживала</div>
+      </div>
+    </section>
+
+    <section>
+      <h2>Мини-таймлайн</h2>
+      <div class="mini-timeline" aria-label="Мини-таймлайн ключевых событий">
+        <div class="tl-row"><div class="tl-year">XVI век</div><div class="tl-dot" aria-hidden="true"></div><div class="tl-text"><strong>Шейбаниды:</strong> развитие земледелия, ремёсел, строительства и городской жизни.</div></div>
+        <div class="tl-row"><div class="tl-year">После войн</div><div class="tl-dot" aria-hidden="true"></div><div class="tl-text"><strong>Восстановление:</strong> правители стремились вернуть земледельцев и оживить хозяйство.</div></div>
+        <div class="tl-row"><div class="tl-year">Шейбани-хан</div><div class="tl-dot" aria-hidden="true"></div><div class="tl-text"><strong>Зарафшан:</strong> строительство водораспределителя у разделения на Акдарью и Карадарью.</div></div>
+        <div class="tl-row"><div class="tl-year">Абдулла-хан II</div><div class="tl-dot" aria-hidden="true"></div><div class="tl-text"><strong>Строительство:</strong> плотины, мосты, каналы, водохранилища, рабаты, мечети и сардобы.</div></div>
+        <div class="tl-row"><div class="tl-year">Самарканд</div><div class="tl-dot" aria-hidden="true"></div><div class="tl-text"><strong>Ремёсла:</strong> развитие ткачества, бумаги, керамики, металлообработки и других производств.</div></div>
+        <div class="tl-note">Золотые выделения — термины и определения. Наведите на них или нажмите на телефоне.</div>
+      </div>
+    </section>
+
+    <section>
+      <h2>Словарь терминов</h2>
+      <div class="glossary-grid">
+        <article class="glossary-card"><h3 class="glossary-term">Шейбаниды</h3><p class="glossary-def">Династия, правившая в Мавераннахре в XVI веке и создавшая Бухарское ханство.</p></article>
+        <article class="glossary-card"><h3 class="glossary-term">Социальные группы</h3><p class="glossary-def">Слои общества, различавшиеся положением, обязанностями, богатством и ролью в государстве.</p></article>
+        <article class="glossary-card"><h3 class="glossary-term">Хан</h3><p class="glossary-def">Верховный правитель государства, находившийся на вершине социальной и политической системы.</p></article>
+        <article class="glossary-card"><h3 class="glossary-term">Эмиры</h3><p class="glossary-def">Представители знати и военной верхушки, занимавшие важное место в управлении и войске.</p></article>
+        <article class="glossary-card"><h3 class="glossary-term">Духовенство</h3><p class="glossary-def">Религиозная группа общества, включавшая улемов и других авторитетов исламской традиции.</p></article>
+        <article class="glossary-card"><h3 class="glossary-term">Мударрисы</h3><p class="glossary-def">Преподаватели медресе, занимавшиеся обучением и передачей религиозных и научных знаний.</p></article>
+        <article class="glossary-card"><h3 class="glossary-term">Земледельцы</h3><p class="glossary-def">Основная часть трудового населения, обрабатывавшая землю и обеспечивавшая хозяйство продуктами.</p></article>
+        <article class="glossary-card"><h3 class="glossary-term">Ремесленники</h3><p class="glossary-def">Городские и сельские мастера, производившие ткани, керамику, оружие, украшения, бумагу и предметы быта.</p></article>
+        <article class="glossary-card"><h3 class="glossary-term">Торговцы</h3><p class="glossary-def">Люди, занимавшиеся обменом и продажей товаров внутри страны и за её пределами.</p></article>
+        <article class="glossary-card"><h3 class="glossary-term">Беднота</h3><p class="glossary-def">Малоимущие слои городского и сельского населения.</p></article>
+        <article class="glossary-card"><h3 class="glossary-term">Оазис</h3><p class="glossary-def">Земледельческий район в засушливой местности, где жизнь возможна благодаря воде и орошению.</p></article>
+        <article class="glossary-card"><h3 class="glossary-term">Орошаемое земледелие</h3><p class="glossary-def">Выращивание сельскохозяйственных культур с использованием искусственного подвода воды к полям.</p></article>
+        <article class="glossary-card"><h3 class="glossary-term">Полукочевой образ жизни</h3><p class="glossary-def">Образ жизни, соединявший элементы кочевого скотоводства и оседлого земледелия.</p></article>
+        <article class="glossary-card"><h3 class="glossary-term">Абдалы, карлуки, канглы, барласы, джалаиры</h3><p class="glossary-def">Племена, часть которых сохраняла полукочевой образ жизни в эпоху Шейбанидов.</p></article>
+        <article class="glossary-card"><h3 class="glossary-term">Налоговые льготы</h3><p class="glossary-def">Временное уменьшение или отмена налогов, чтобы восстановить хозяйство и вернуть людей к обработке земли.</p></article>
+        <article class="glossary-card"><h3 class="glossary-term">Ирригация</h3><p class="glossary-def">Система искусственного орошения: каналы, плотины, водораспределители и другие водные сооружения.</p></article>
+        <article class="glossary-card"><h3 class="glossary-term">Зарафшан</h3><p class="glossary-def">Одна из важнейших рек региона, воды которой использовались для земледелия и орошения.</p></article>
+        <article class="glossary-card"><h3 class="glossary-term">Акдарья и Карадарья</h3><p class="glossary-def">Рукава Зарафшана, в месте разделения которых был построен водораспределитель при Шейбани-хане.</p></article>
+        <article class="glossary-card"><h3 class="glossary-term">Водораспределитель</h3><p class="glossary-def">Сооружение, позволяющее направлять и распределять воду между каналами и полями.</p></article>
+        <article class="glossary-card"><h3 class="glossary-term">Плотина</h3><p class="glossary-def">Водное сооружение, задерживающее или регулирующее поток воды для нужд хозяйства.</p></article>
+        <article class="glossary-card"><h3 class="glossary-term">Канал Туятартар</h3><p class="glossary-def">Ирригационное сооружение эпохи Шейбанидов, связанное с развитием земледелия.</p></article>
+        <article class="glossary-card"><h3 class="glossary-term">Водохранилище Хауз-хан</h3><p class="glossary-def">Водное сооружение, созданное для накопления и использования воды в хозяйстве.</p></article>
+        <article class="glossary-card"><h3 class="glossary-term">Рабат</h3><p class="glossary-def">Постройка на дорогах и торговых путях, служившая местом отдыха и защиты путников и караванов.</p></article>
+        <article class="glossary-card"><h3 class="glossary-term">Сардоба</h3><p class="glossary-def">Крытое водохранилище, необходимое для хранения воды в засушливых районах и на дорогах.</p></article>
+        <article class="glossary-card"><h3 class="glossary-term">Вакф</h3><p class="glossary-def">Имущество или земля, переданные на религиозные и общественные нужды.</p></article>
+        <article class="glossary-card"><h3 class="glossary-term">«Абдулла-наме»</h3><p class="glossary-def">Историческое произведение, сообщающее о строительстве зданий, мостов и водных сооружений при Абдулла-хане II.</p></article>
+        <article class="glossary-card"><h3 class="glossary-term">Ремесленное дело</h3><p class="glossary-def">Производство изделий ручным трудом: тканей, керамики, металла, кожи, дерева, оружия и украшений.</p></article>
+        <article class="glossary-card"><h3 class="glossary-term">Ткачество</h3><p class="glossary-def">Важная отрасль ремесла, связанная с изготовлением хлопчатобумажных, шёлковых и дорогих тканей.</p></article>
+        <article class="glossary-card"><h3 class="glossary-term">Атлас, бархат, тафта, зарбаф</h3><p class="glossary-def">Ценные виды тканей, производившиеся и ценившиеся в ремесленном производстве.</p></article>
+        <article class="glossary-card"><h3 class="glossary-term">Самаркандская бумага</h3><p class="glossary-def">Известный ремесленный товар Самарканда, высоко ценившийся в регионе и за его пределами.</p></article>
+        <article class="glossary-card"><h3 class="glossary-term">Металлообработка</h3><p class="glossary-def">Ремесло, связанное с изготовлением оружия, доспехов, украшений и предметов быта из металла.</p></article>
+      </div>
+    </section>
+
+    <section>
+      <h2>Проверьте себя</h2>
+      <div class="check" id="practice">
+        <p style="margin:0; color:rgba(234,240,248,.92)">
+          Выберите правильные определения.
+        <div class="prac-grid" style="margin-top:12px; display:grid; gap:10px;">
+          <div class="prac-item" data-id="social">
+            <div class="prac-q"><b>Социальные группы</b> — …</div>
+            <div class="prac-row">
+              <select class="prac-select" data-key="social">
+                <option value="">— выбери вариант —</option>
+              </select>
+              <span class="prac-badge" aria-live="polite"></span>
+            </div>
+            <div class="prac-hint">Подсказка: речь о слоях общества.</div>
+          </div>
+          <div class="prac-item" data-id="oasis">
+            <div class="prac-q"><b>Оазис</b> — …</div>
+            <div class="prac-row">
+              <select class="prac-select" data-key="oasis">
+                <option value="">— выбери вариант —</option>
+              </select>
+              <span class="prac-badge" aria-live="polite"></span>
+            </div>
+            <div class="prac-hint">Подсказка: вода превращает засушливое место в хозяйственный центр.</div>
+          </div>
+          <div class="prac-item" data-id="irrigation">
+            <div class="prac-q"><b>Ирригация</b> — …</div>
+            <div class="prac-row">
+              <select class="prac-select" data-key="irrigation">
+                <option value="">— выбери вариант —</option>
+              </select>
+              <span class="prac-badge" aria-live="polite"></span>
+            </div>
+            <div class="prac-hint">Подсказка: без неё урожай в оазисах был бы под большим вопросом.</div>
+          </div>
+          <div class="prac-item" data-id="tax">
+            <div class="prac-q"><b>Налоговые льготы</b> — …</div>
+            <div class="prac-row">
+              <select class="prac-select" data-key="tax">
+                <option value="">— выбери вариант —</option>
+              </select>
+              <span class="prac-badge" aria-live="polite"></span>
+            </div>
+            <div class="prac-hint">Подсказка: правитель снижает нагрузку, чтобы люди вернулись к земле.</div>
+          </div>
+          <div class="prac-item" data-id="vakf">
+            <div class="prac-q"><b>Вакф</b> — …</div>
+            <div class="prac-row">
+              <select class="prac-select" data-key="vakf">
+                <option value="">— выбери вариант —</option>
+              </select>
+              <span class="prac-badge" aria-live="polite"></span>
+            </div>
+            <div class="prac-hint">Подсказка: связано с религиозными и общественными нуждами.</div>
+          </div>
+          <div class="prac-item" data-id="rabat">
+            <div class="prac-q"><b>Рабат</b> — …</div>
+            <div class="prac-row">
+              <select class="prac-select" data-key="rabat">
+                <option value="">— выбери вариант —</option>
+              </select>
+              <span class="prac-badge" aria-live="polite"></span>
+            </div>
+            <div class="prac-hint">Подсказка: полезен караванам и путникам.</div>
+          </div>
+          <div class="prac-item" data-id="sardoba">
+            <div class="prac-q"><b>Сардоба</b> — …</div>
+            <div class="prac-row">
+              <select class="prac-select" data-key="sardoba">
+                <option value="">— выбери вариант —</option>
+              </select>
+              <span class="prac-badge" aria-live="polite"></span>
+            </div>
+            <div class="prac-hint">Подсказка: вода хранится под крышей.</div>
+          </div>
+          <div class="prac-item" data-id="craft">
+            <div class="prac-q"><b>Ремесленное дело</b> — …</div>
+            <div class="prac-row">
+              <select class="prac-select" data-key="craft">
+                <option value="">— выбери вариант —</option>
+              </select>
+              <span class="prac-badge" aria-live="polite"></span>
+            </div>
+            <div class="prac-hint">Подсказка: мастера создают товары руками.</div>
+          </div>
+          <div class="prac-item" data-id="weaving">
+            <div class="prac-q"><b>Ткачество</b> — …</div>
+            <div class="prac-row">
+              <select class="prac-select" data-key="weaving">
+                <option value="">— выбери вариант —</option>
+              </select>
+              <span class="prac-badge" aria-live="polite"></span>
+            </div>
+            <div class="prac-hint">Подсказка: ткани, ткани и ещё раз ткани.</div>
+          </div>
+          <div class="prac-item" data-id="samarkand_paper">
+            <div class="prac-q"><b>Самаркандская бумага</b> — …</div>
+            <div class="prac-row">
+              <select class="prac-select" data-key="samarkand_paper">
+                <option value="">— выбери вариант —</option>
+              </select>
+              <span class="prac-badge" aria-live="polite"></span>
+            </div>
+            <div class="prac-hint">Подсказка: известный товар Самарканда.</div>
+          </div>
+          <div class="prac-item" data-id="water_distributor">
+            <div class="prac-q"><b>Водораспределитель</b> — …</div>
+            <div class="prac-row">
+              <select class="prac-select" data-key="water_distributor">
+                <option value="">— выбери вариант —</option>
+              </select>
+              <span class="prac-badge" aria-live="polite"></span>
+            </div>
+            <div class="prac-hint">Подсказка: распределяет воду между полями и каналами.</div>
+          </div>
+          <div class="prac-item" data-id="semi_nomad">
+            <div class="prac-q"><b>Полукочевой образ жизни</b> — …</div>
+            <div class="prac-row">
+              <select class="prac-select" data-key="semi_nomad">
+                <option value="">— выбери вариант —</option>
+              </select>
+              <span class="prac-badge" aria-live="polite"></span>
+            </div>
+            <div class="prac-hint">Подсказка: сочетание оседлости и кочевья.</div>
+          </div>
+        </div>
+
+        <div class="prac-actions">
+          <button class="prac-btn" id="btnCheck" type="button">✅ Проверить</button>
+          <button class="prac-btn ghost" id="btnShow" type="button">👀 Показать правильные</button>
+          <button class="prac-btn ghost" id="btnReset" type="button">♻️ Сбросить</button>
+          <span class="prac-score" id="pracScore" style="margin-left:auto; color:rgba(234,240,248,.9);"></span>
+        </div>
+
+        <div class="defs">
+          <div><b>Главная связка:</b> земледелие → ирригация → ремесло → торговля → восстановление экономики.</div>
+          <div><b>Не путайте:</b> сардоба хранит воду, рабат помогает путникам и караванам, вакф связан с религиозными и общественными нуждами.</div>
+        </div>
+      </div>
+    </section>
+
+  </div>
+
+  <div class="term-popover" id="termPopover" role="dialog" aria-hidden="true">
+    <div class="t-title">
+      <span id="tpTitle">Важно</span>
+      <span class="t-badge" id="tpBadge">Термин и определение</span>
+    </div>
+    <p class="t-desc" id="tpDesc"></p>
+    <div class="t-hint" id="tpHint">Наведите на выделение. На телефоне нажмите на него.</div>
+  </div>
+
+  <footer>
+    <div class="footer-inner">
+      <div class="footer-text">
+        &copy; 2026 Leader IT — Социально-экономическая жизнь в эпоху Шейбанидов
+      </div>
+    </div>
+  </footer>
+
+  <script>
+    /* ===== POPUP подсказок для .mark ===== */
+    (function(){
+      const pop = document.getElementById('termPopover');
+      const tpTitle = document.getElementById('tpTitle');
+      const tpDesc  = document.getElementById('tpDesc');
+      const tpBadge = document.getElementById('tpBadge');
+      let hideTimer = null;
+      let lockedByTap = false;
+      function clamp(v, min, max){ return Math.max(min, Math.min(max, v)); }
+      function placePopoverNear(el){
+        const r = el.getBoundingClientRect();
+        const pad = 10;
+        const desiredX = r.left + Math.min(r.width, 140) + 10;
+        const desiredY = r.top + r.height + 10;
+        pop.style.left = clamp(desiredX, pad, window.innerWidth - pop.offsetWidth - pad) + 'px';
+        pop.style.top  = clamp(desiredY, pad, window.innerHeight - pop.offsetHeight - pad) + 'px';
+      }
+      function showFor(el){
+        if (!el) return;
+        tpTitle.textContent = el.getAttribute('data-title') || 'Важно';
+        tpBadge.textContent = 'Термин и определение';
+        tpDesc.textContent  = el.getAttribute('data-desc') || 'Определение не указано.';
+        pop.style.display = 'block';
+        placePopoverNear(el);
+        pop.classList.add('show');
+        pop.setAttribute('aria-hidden', 'false');
+      }
+      function hide(){
+        pop.classList.remove('show');
+        pop.setAttribute('aria-hidden', 'true');
+        setTimeout(() => { if (!pop.classList.contains('show')) pop.style.display = 'none'; }, 140);
+      }
+      function scheduleHide(){
+        clearTimeout(hideTimer);
+        hideTimer = setTimeout(() => { if (!lockedByTap) hide(); }, 120);
+      }
+      document.querySelectorAll('.mark').forEach(el => {
+        el.addEventListener('mouseenter', () => { lockedByTap = false; clearTimeout(hideTimer); showFor(el); });
+        el.addEventListener('mouseleave', () => scheduleHide());
+      });
+      pop.addEventListener('mouseenter', () => clearTimeout(hideTimer));
+      pop.addEventListener('mouseleave', () => scheduleHide());
+      document.addEventListener('touchstart', (e) => {
+        const t = e.target.closest && e.target.closest('.mark');
+        if (t){
+          if (pop.classList.contains('show')) { lockedByTap = false; hide(); }
+          else { lockedByTap = true; showFor(t); }
+        } else { lockedByTap = false; hide(); }
+      }, {passive:true});
+      window.addEventListener('scroll', () => { lockedByTap = false; hide(); }, {passive:true});
+      window.addEventListener('resize', () => { lockedByTap = false; hide(); });
+      document.addEventListener('keydown', (e) => { if (e.key === 'Escape'){ lockedByTap = false; hide(); } });
+    })();
+
+    /* ===== Практикум: ТЕРМИНЫ И ОПРЕДЕЛЕНИЯ ===== */
+    (function(){
+      const LS_KEY = 'practice:sheybanids_social_economic:terms:v1';
+      const CORRECT = {
+        "social": "social_a",
+        "oasis": "oasis_a",
+        "irrigation": "irrigation_a",
+        "tax": "tax_a",
+        "vakf": "vakf_a",
+        "rabat": "rabat_a",
+        "sardoba": "sardoba_a",
+        "craft": "craft_a",
+        "weaving": "weaving_a",
+        "samarkand_paper": "samarkand_paper_a",
+        "water_distributor": "water_distributor_a",
+        "semi_nomad": "semi_nomad_a"
+};
+      const OPTIONS = {
+        "social": [
+                {
+                        "id": "social_a",
+                        "text": "слои общества, различавшиеся положением, обязанностями, богатством и ролью"
+                },
+                {
+                        "id": "social_b",
+                        "text": "виды тканей, производившиеся в Самарканде"
+                },
+                {
+                        "id": "social_c",
+                        "text": "система искусственного орошения"
+                },
+                {
+                        "id": "social_d",
+                        "text": "постройка для хранения воды"
+                }
+        ],
+        "oasis": [
+                {
+                        "id": "oasis_a",
+                        "text": "земледельческий район в засушливой местности, где жизнь возможна благодаря воде"
+                },
+                {
+                        "id": "oasis_b",
+                        "text": "правитель государства Шейбанидов"
+                },
+                {
+                        "id": "oasis_c",
+                        "text": "чиновник по приёму послов"
+                },
+                {
+                        "id": "oasis_d",
+                        "text": "дорогая шёлковая ткань"
+                }
+        ],
+        "irrigation": [
+                {
+                        "id": "irrigation_a",
+                        "text": "система искусственного орошения: каналы, плотины и водораспределители"
+                },
+                {
+                        "id": "irrigation_b",
+                        "text": "слой военной знати"
+                },
+                {
+                        "id": "irrigation_c",
+                        "text": "историческое произведение о правителе"
+                },
+                {
+                        "id": "irrigation_d",
+                        "text": "место отдыха караванов"
+                }
+        ],
+        "tax": [
+                {
+                        "id": "tax_a",
+                        "text": "временное уменьшение или отмена налогов для восстановления хозяйства"
+                },
+                {
+                        "id": "tax_b",
+                        "text": "судебная должность в Бухаре"
+                },
+                {
+                        "id": "tax_c",
+                        "text": "сооружение для приёма послов"
+                },
+                {
+                        "id": "tax_d",
+                        "text": "вид самаркандской бумаги"
+                }
+        ],
+        "vakf": [
+                {
+                        "id": "vakf_a",
+                        "text": "имущество или земля, переданные на религиозные и общественные нужды"
+                },
+                {
+                        "id": "vakf_b",
+                        "text": "основной вид оружия конницы"
+                },
+                {
+                        "id": "vakf_c",
+                        "text": "племя, жившее в оазисах"
+                },
+                {
+                        "id": "vakf_d",
+                        "text": "канал, построенный на Сырдарье"
+                }
+        ],
+        "rabat": [
+                {
+                        "id": "rabat_a",
+                        "text": "постройка на дорогах и торговых путях для путников и караванов"
+                },
+                {
+                        "id": "rabat_b",
+                        "text": "водный поток между Акдарьёй и Карадарьёй"
+                },
+                {
+                        "id": "rabat_c",
+                        "text": "бедный слой населения города"
+                },
+                {
+                        "id": "rabat_d",
+                        "text": "особый вид бархата"
+                }
+        ],
+        "sardoba": [
+                {
+                        "id": "sardoba_a",
+                        "text": "крытое водохранилище для хранения воды в засушливых районах"
+                },
+                {
+                        "id": "sardoba_b",
+                        "text": "область между Амударьёй и Сырдарьёй"
+                },
+                {
+                        "id": "sardoba_c",
+                        "text": "должность хранителя печати"
+                },
+                {
+                        "id": "sardoba_d",
+                        "text": "торговый налог"
+                }
+        ],
+        "craft": [
+                {
+                        "id": "craft_a",
+                        "text": "производство изделий ручным трудом: тканей, керамики, оружия и украшений"
+                },
+                {
+                        "id": "craft_b",
+                        "text": "временная отмена налогов"
+                },
+                {
+                        "id": "craft_c",
+                        "text": "обряд вступления правителя на престол"
+                },
+                {
+                        "id": "craft_d",
+                        "text": "военное объединение кочевников"
+                }
+        ],
+        "weaving": [
+                {
+                        "id": "weaving_a",
+                        "text": "ремесло, связанное с изготовлением хлопчатобумажных, шёлковых и дорогих тканей"
+                },
+                {
+                        "id": "weaving_b",
+                        "text": "строительство плотин и каналов"
+                },
+                {
+                        "id": "weaving_c",
+                        "text": "форма землевладения духовенства"
+                },
+                {
+                        "id": "weaving_d",
+                        "text": "ночной дозор в городе"
+                }
+        ],
+        "samarkand_paper": [
+                {
+                        "id": "samarkand_paper_a",
+                        "text": "известный товар Самарканда, ценившийся в регионе и за его пределами"
+                },
+                {
+                        "id": "samarkand_paper_b",
+                        "text": "способ сбора налогов с земледельцев"
+                },
+                {
+                        "id": "samarkand_paper_c",
+                        "text": "область наследника престола"
+                },
+                {
+                        "id": "samarkand_paper_d",
+                        "text": "система судебных норм"
+                }
+        ],
+        "water_distributor": [
+                {
+                        "id": "water_distributor_a",
+                        "text": "сооружение для направления и распределения воды между каналами и полями"
+                },
+                {
+                        "id": "water_distributor_b",
+                        "text": "хранилище ханской казны"
+                },
+                {
+                        "id": "water_distributor_c",
+                        "text": "собрание городских ремесленников"
+                },
+                {
+                        "id": "water_distributor_d",
+                        "text": "дворцовый приём"
+                }
+        ],
+        "semi_nomad": [
+                {
+                        "id": "semi_nomad_a",
+                        "text": "образ жизни, соединявший кочевое скотоводство и оседлое земледелие"
+                },
+                {
+                        "id": "semi_nomad_b",
+                        "text": "производство дорогой бумаги"
+                },
+                {
+                        "id": "semi_nomad_c",
+                        "text": "система городского суда"
+                },
+                {
+                        "id": "semi_nomad_d",
+                        "text": "обязательный налог с караванов"
+                }
+        ]
+};
+
+      const wrap = document.getElementById('practice');
+      if (!wrap) return;
+      const selects = Array.from(wrap.querySelectorAll('.prac-select'));
+      const scoreEl = document.getElementById('pracScore');
+      const btnCheck = document.getElementById('btnCheck');
+      const btnShow  = document.getElementById('btnShow');
+      const btnReset = document.getElementById('btnReset');
+      function shuffle(arr){
+        const a = arr.slice();
+        for (let i=a.length-1; i>0; i--){
+          const j = Math.floor(Math.random()*(i+1));
+          [a[i], a[j]] = [a[j], a[i]];
+        }
+        return a;
+      }
+      function buildOptions(){
+        selects.forEach(sel => {
+          const key = sel.dataset.key;
+          const list = shuffle(OPTIONS[key] || []);
+          sel.querySelectorAll('option:not(:first-child)').forEach(o => o.remove());
+          list.forEach(opt => {
+            const o = document.createElement('option');
+            o.value = opt.id;
+            o.textContent = opt.text;
+            sel.appendChild(o);
+          });
+        });
+      }
+      function setState(itemEl, state, badgeText){
+        itemEl.classList.remove('prac-ok','prac-bad');
+        if (state === 'ok') itemEl.classList.add('prac-ok');
+        if (state === 'bad') itemEl.classList.add('prac-bad');
+        const badge = itemEl.querySelector('.prac-badge');
+        if (badge) badge.textContent = badgeText || '';
+      }
+      function load(){
+        try{
+          const raw = localStorage.getItem(LS_KEY);
+          if(!raw) return;
+          const data = JSON.parse(raw);
+          selects.forEach(sel => {
+            const key = sel.dataset.key;
+            if (data[key]) sel.value = data[key];
+          });
+        }catch(e){}
+      }
+      function save(){
+        const data = {};
+        selects.forEach(sel => data[sel.dataset.key] = sel.value || '');
+        try{ localStorage.setItem(LS_KEY, JSON.stringify(data)); }catch(e){}
+      }
+      function checkAll(){
+        let okCount = 0;
+        selects.forEach(sel => {
+          const item = sel.closest('.prac-item');
+          const key = sel.dataset.key;
+          const val = sel.value;
+          if (!val){ setState(item, 'bad', '❗ выбери'); return; }
+          if (val === CORRECT[key]){ okCount++; setState(item, 'ok', '✅ верно'); }
+          else { setState(item, 'bad', '❌ нет'); }
+        });
+        scoreEl.textContent = `Результат: ${okCount} / ${selects.length}`;
+        save();
+      }
+      function showCorrect(){
+        selects.forEach(sel => { const key = sel.dataset.key; sel.value = CORRECT[key]; });
+        checkAll();
+      }
+      function resetAll(){
+        selects.forEach(sel => sel.value = '');
+        wrap.querySelectorAll('.prac-item').forEach(item => setState(item, '', ''));
+        scoreEl.textContent = '';
+        try{ localStorage.removeItem(LS_KEY); }catch(e){}
+        buildOptions();
+      }
+      btnCheck.addEventListener('click', checkAll);
+      btnShow.addEventListener('click', showCorrect);
+      btnReset.addEventListener('click', resetAll);
+      selects.forEach(sel => sel.addEventListener('change', () => save()));
+      buildOptions();
+      load();
+    })();
+  </script>
+</body>
+
+</html>
